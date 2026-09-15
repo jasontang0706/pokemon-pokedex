@@ -6,14 +6,6 @@ function capitalize(name) {
   return startingLetter + name.slice(1);
 };
 
-
-
-function capitalize(name) {
-  let startingLetter = name[0];
-  startingLetter = startingLetter.toUpperCase();
-  return startingLetter + name.slice(1);
-};
-
 const input = document.getElementById("userInput");
 
 input.addEventListener("keydown", (event) => {
@@ -21,7 +13,6 @@ input.addEventListener("keydown", (event) => {
     getPokemon();
 } 
 });
-
 
 async function getPokemon() {
   const input = document.getElementById("userInput").value
