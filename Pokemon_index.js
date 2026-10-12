@@ -1,4 +1,4 @@
-const baseURL = "https://pokeapi.co/api/v2/"
+const baseURL = "https://pokeapi.co/api/v2"
 
 function capitalize(name) {
   let startingLetter = name[0];
@@ -17,7 +17,9 @@ input.addEventListener("keydown", (event) => {
 async function getPokemon() {
   const input = document.getElementById("userInput").value
 
-	let url = `${baseURL}/pokemon/${input}`;
+  const query = input.toLowerCase();
+
+	let url = `${baseURL}/pokemon/${query}`;
 
 	try {
 		const response = await fetch(url);
@@ -39,30 +41,26 @@ async function getPokemon() {
 		if (height < 10) {
 			height = height*10
 
-			document.querySelector('#dataDisplay')
-			.innerHTML = `
+    	} else {
+			height = height/10
+		}
+
+		document.querySelector('#dataDisplay')
+		.innerHTML = `
 			ID: ${data.id}
 			<br>
 			Weight: ${weight} Kilograms
 			<br>
 			Height: ${height} Centimeters
 			`;
-    } else {
-			height = height/10
-
-			document.querySelector('#dataDisplay')
-			.innerHTML = `
-			ID: ${data.id}
-			<br>
-			Weight: ${weight} Kilograms
-			<br>
-			Height: ${height} Meters
-			`;
-		}
 
 
 	} catch {
-		document.querySelector('.dataDisplay')
+		document.querySelector('#displayName')
+		.innerHTML = '';
+		document.querySelector('#displayImage')
+		.innerHTML = '';
+		document.querySelector('#dataDisplay')
 		.innerHTML = `Error, ${input} does not exist`;
 	}
 };
