@@ -2,6 +2,32 @@ const baseURL = "https://pokeapi.co/api/v2";
 const dataBox = document.getElementById("dataDisplay");
 const nameBox = document.querySelector("#displayName");
 const imageBox = document.querySelector("#displayImage");
+const typeBox = document.getElementById("typeBadges");
+const card = document.querySelector(".display");
+
+let currentId = null;
+const MAX_ID = 1025;
+
+const typeColors = {
+  normal: "#a8a77a",
+  fire: "#ee8130",
+  water: "#6390f0",
+  electric: "#f7d02c",
+  grass: "#7ac74c",
+  ice: "#96d9d6",
+  fighting: "#c22e28",
+  poison: "#a33ea1",
+  ground: "#e2bf65",
+  flying: "#a98ff3",
+  psychic: "#f95587",
+  bug: "#a6b91a",
+  rock: "#b6a136",
+  ghost: "#735797",
+  dragon: "#6f35fc",
+  dark: "#705746",
+  steel: "#b7b7ce",
+  fairy: "#d685ad",
+};
 
 function capitalize(name) {
   let startingLetter = name[0];
@@ -21,6 +47,7 @@ function emptyChecker() {
   if (userPokemon.value.trim() != "") {
     getPokemon();
   } else {
+    clearDisplay();
     dataBox.innerHTML = `Please enter a valid Pokémon Name`;
   }
 }
@@ -28,13 +55,45 @@ function emptyChecker() {
 function clearDisplay() {
   imageBox.innerHTML = "";
   nameBox.textContent = "";
+  typeBox.innerHTML = "";
+  card.style.removeProperty("--type-color");
   dataDisplay.textContent = "";
   dataDisplay.classList.remove("error");
 }
 
+function previous() {
+  if (currentId === null) {
+    currentId = MAX_ID;
+  }
+
+  let newId = currentId - 1;
+
+  if (newId < 1) {
+    newId = MAX_ID;
+  }
+
+  userPokemon.value = newId;
+  getPokemon();
+}
+
+function next() {
+  if (currentId === null) {
+    currentId = 0;
+  }
+
+  let newId = currentId + 1;
+
+  if (newId > MAX_ID) {
+    newId = 1;
+  }
+
+  userPokemon.value = newId;
+  getPokemon();
+}
+
 function showPokemon(data) {
   clearDisplay();
-
+  currentId = data.id;
   const weightKg = data.weight / 10;
   const heightCm = data.height * 10;
 
@@ -54,6 +113,18 @@ function showPokemon(data) {
     <br>
     Height: ${heightCm} Centimeters
   `;
+
+  data.types.forEach((t) => {
+    const name = t.type.name;
+    const badge = document.createElement("span");
+    badge.className = "type-badge";
+    badge.textContent = capitalize(name);
+    badge.style.backgroundColor = typeColors[name] || "#777";
+    typeBox.appendChild(badge);
+  });
+
+  const primaryType = data.types[0].type.name;
+  card.style.setProperty("--type-color", typeColors[primaryType] || "#777");
 }
 
 async function getPokemon() {
