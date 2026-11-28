@@ -1,66 +1,79 @@
-const baseURL = "https://pokeapi.co/api/v2"
+const baseURL = "https://pokeapi.co/api/v2";
+const dataBox = document.getElementById("dataDisplay");
+const nameBox = document.querySelector("#displayName");
+const imageBox = document.querySelector("#displayImage");
 
 function capitalize(name) {
   let startingLetter = name[0];
   startingLetter = startingLetter.toUpperCase();
   return startingLetter + name.slice(1);
-};
+}
 
-const input = document.getElementById("userInput");
+const userPokemon = document.getElementById("userInput");
 
-input.addEventListener("keydown", (event) => {
+userPokemon.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
-    getPokemon();
-} 
+    emptyChecker();
+  }
 });
 
+function emptyChecker() {
+  if (userPokemon.value.trim() != "") {
+    getPokemon();
+  } else {
+    dataBox.innerHTML = `Please enter a valid Pokémon Name`;
+  }
+}
+
+function clearDisplay() {
+  imageBox.innerHTML = "";
+  nameBox.textContent = "";
+  dataDisplay.textContent = "";
+  dataDisplay.classList.remove("error");
+}
+
+function showPokemon(data) {
+  clearDisplay();
+
+  const weightKg = data.weight / 10;
+  const heightCm = data.height * 10;
+
+  const image =
+    data.sprites.other["official-artwork"].front_default ||
+    data.sprites.front_default;
+
+  if (image) {
+    imageBox.innerHTML = `<img width="200" height="200" src="${image}" alt="Artwork of ${data.name}">`;
+  }
+
+  nameBox.textContent = capitalize(data.name);
+  dataBox.innerHTML = `
+    ID: ${data.id}
+    <br>
+    Weight: ${weightKg} Kilograms
+    <br>
+    Height: ${heightCm} Centimeters
+  `;
+}
+
 async function getPokemon() {
-  const input = document.getElementById("userInput").value
+  dataBox.textContent = "Loading...";
 
-  const query = input.toLowerCase();
+  const userPokemon = document.getElementById("userInput").value;
 
-	let url = `${baseURL}/pokemon/${query}`;
+  const query = userPokemon.toLowerCase().trim();
 
-	try {
-		const response = await fetch(url);
+  let url = `${baseURL}/pokemon/${query}`;
 
-		const data = await response.json();
+  try {
+    const response = await fetch(url);
 
-		const weight = data.weight/10
+    const data = await response.json();
 
-		let height = data.height
-
-		const image = data.sprites.other["official-artwork"].front_default
-		
-		document.querySelector('#displayImage')
-		.innerHTML = `<img width="200" height="200" src= "${image}">`
-
-		document.querySelector('#displayName')
-		.innerHTML = `${capitalize(data.name)}`
-
-		if (height < 10) {
-			height = height*10
-
-    	} else {
-			height = height/10
-		}
-
-		document.querySelector('#dataDisplay')
-		.innerHTML = `
-			ID: ${data.id}
-			<br>
-			Weight: ${weight} Kilograms
-			<br>
-			Height: ${height} Centimeters
-			`;
-
-
-	} catch {
-		document.querySelector('#displayName')
-		.innerHTML = '';
-		document.querySelector('#displayImage')
-		.innerHTML = '';
-		document.querySelector('#dataDisplay')
-		.innerHTML = `Error, ${input} does not exist`;
-	}
-};
+    showPokemon(data);
+  } catch {
+    document.querySelector("#displayName").innerHTML = "";
+    document.querySelector("#displayImage").innerHTML = "";
+    dataBox.innerHTML = `Error, ${userPokemon} does not exist`;
+  }
+}

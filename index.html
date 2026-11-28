@@ -1,46 +1,37 @@
-  <!DOCTYPE html>
-  <html lang="en">
-
+<!doctype html>
+<html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Pokemon Index</title>
-    <link rel="stylesheet" href = "style.css">
+    <link rel="stylesheet" href="style.css" />
   </head>
-
-  <div id="main">
-    <div class="centered">
-      <h1>
-        Jason's PokeDex
-      </h1>
-    </div>
-
-    <div class="centered">
-      <input id="userInput" type="text" placeholder="Name of Pokemon" spellcheck="false" >
-      
-      <button onclick="getPokemon()">
-        Search
-      </button>
-
-    </div>
-
-    <div class="display">
-
-      <div id="displayImage">
-
+  <body>
+    <div id="main">
+      <div class="centered">
+        <h1>Jason's PokéDex</h1>
       </div>
 
-      <h2 id="displayName">
+      <div class="centered">
+        <input
+          id="userInput"
+          type="text"
+          placeholder="Name of Pokemon"
+          spellcheck="false"
+        />
 
-      </h2>
-      <p id = "dataDisplay">
+        <button onclick="emptyChecker()">Search</button>
+      </div>
 
-      </p>
+      <div class="display">
+        <div id="displayImage"></div>
+
+        <h2 id="displayName"></h2>
+        <p id="dataDisplay"></p>
+      </div>
     </div>
 
-  </div>
-
-    <script src = "Pokemon_index.js">
-    </script>
+    <script src="Pokemon_index.js"></script>
   </body>
+</html>
