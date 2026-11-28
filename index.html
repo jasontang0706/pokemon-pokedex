@@ -17,20 +17,19 @@
         <input
           id="userInput"
           type="text"
-          placeholder="Name of Pokemon"
+          placeholder="Name/ID of Pokemon"
           spellcheck="false"
         />
 
-        <button onclick="emptyChecker()">Search</button>
-      </div>
-
-      <div class="centered" id="prev-next">
-        <button onclick="previous()"><</button>
-        <button onclick="next()">></button>
+        <button id="search" onclick="emptyChecker()">Search</button>
       </div>
 
       <div class="display">
-        <div id="displayImage"></div>
+        <div id="display-row">
+          <button class="cycle-buttons" onclick="previous()"><</button>
+          <div id="displayImage"></div>
+          <button class="cycle-buttons" onclick="next()">></button>
+        </div>
 
         <h2 id="displayName"></h2>
         <div id="typeBadges"></div>
