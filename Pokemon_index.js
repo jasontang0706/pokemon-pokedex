@@ -49,7 +49,7 @@ userPokemon.addEventListener("keydown", (event) => {
 function search() {
   emptyChecker();
   clearSuggestions();
-  inputBox.style.borderRadius = "5px";
+  inputBox.classList.remove("open");
 }
 
 function clearSuggestions() {
@@ -184,7 +184,7 @@ userPokemon.addEventListener("input", (event) => {
 
   console.log(match);
   suggestionBox.innerHTML = "";
-  inputBox.style.borderRadius = "5px 5px 0 0";
+  inputBox.classList.add("open");
   for (item of match) {
     let suggestion = document.createElement("li");
     suggestion.textContent = capitalize(item);
