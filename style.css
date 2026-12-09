@@ -54,7 +54,7 @@ h1 {
   border: none;
 }
 
-.open {
+#userInput.open {
   border-radius: 5px 5px 0 0;
 }
 
@@ -67,7 +67,8 @@ h1 {
   max-height: 12.5rem;
   overflow-y: auto;
   list-style: none;
-  padding: 0;
+  padding: 5px;
+  background-color: white;
   margin: 0;
 
   border-radius: 0px 0px 10px 10px;
@@ -83,10 +84,12 @@ li {
   padding: 10px;
   font-family: "Space Grotesk", sans-serif;
   background-color: white;
+  border-radius: 10px;
+  font-weight: bold;
 }
 
 li:hover {
-  background-color: rgb(244, 244, 244);
+  background-color: #f5f5f5;
 }
 
 p {
