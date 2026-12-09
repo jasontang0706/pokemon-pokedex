@@ -5,6 +5,7 @@ const imageBox = document.querySelector("#displayImage");
 const typeBox = document.getElementById("typeBadges");
 const card = document.querySelector(".display");
 let searchBox = [];
+const suggestionBox = document.querySelector("#suggestions");
 
 let currentId = null;
 const MAX_ID = 1025;
@@ -167,6 +168,13 @@ getPokemonNames();
 
 userPokemon.addEventListener("input", (event) => {
   let current = userPokemon.value.trim().toLowerCase();
-  const match = searchBox.filter((searchBox) => searchBox.startsWith(current));
+  let match = searchBox.filter((searchBox) => searchBox.startsWith(current));
+  match = match.slice(0, 8);
   console.log(match);
+  suggestionBox.innerHTML = "";
+  for (item of match) {
+    let suggestion = document.createElement("li");
+    suggestion.textContent = item;
+    suggestionBox.appendChild(suggestion);
+  }
 });

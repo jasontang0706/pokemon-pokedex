@@ -54,6 +54,14 @@ h1 {
   border: none;
 }
 
+#suggestions {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  max-height: 12.5rem;
+  overflow-y: auto;
+}
+
 p {
   font-family: "Space Grotesk", sans-serif;
   font-weight: 350;
