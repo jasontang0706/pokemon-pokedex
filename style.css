@@ -68,7 +68,7 @@ h1 {
   overflow-y: auto;
   list-style: none;
   padding: 5px;
-  background-color: white;
+  background-color: transparent;
   margin: 0;
 
   border-radius: 0px 0px 10px 10px;

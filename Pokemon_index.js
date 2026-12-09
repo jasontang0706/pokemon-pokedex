@@ -187,9 +187,15 @@ userPokemon.addEventListener("input", (event) => {
   suggestionBox.innerHTML = "";
   inputBox.style.borderRadius = "5px 5px 0 0";
   suggestionBox.style.backgroundColor = "white";
-  for (item of match) {
+
+  for (const item of match) {
     let suggestion = document.createElement("li");
     suggestion.textContent = capitalize(item);
     suggestionBox.appendChild(suggestion);
+
+    suggestion.addEventListener("click", (event) => {
+      userPokemon.value = item;
+      search();
+    });
   }
 });
