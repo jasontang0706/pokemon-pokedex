@@ -8,35 +8,42 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div id="main">
-      <div class="centered">
-        <h1>Jason's PokéDex</h1>
-      </div>
-
-      <div class="centered">
-        <input
-          id="userInput"
-          type="text"
-          placeholder="Name/ID of Pokemon"
-          spellcheck="false"
-        />
-
-        <button id="search" onclick="emptyChecker()">Search</button>
-      </div>
-
-      <div class="display">
-        <div id="display-row">
-          <button class="cycle-buttons" onclick="previous()"><</button>
-          <div id="displayImage"></div>
-          <button class="cycle-buttons" onclick="next()">></button>
+    <main>
+      <div id="main">
+        <div class="centered">
+          <h1>PokéAPI Explorer</h1>
         </div>
 
-        <h2 id="displayName"></h2>
-        <div id="typeBadges"></div>
-        <p id="dataDisplay"></p>
-      </div>
-    </div>
+        <div class="centered">
+          <input
+            id="userInput"
+            type="text"
+            placeholder="Name/ID of Pokemon"
+            spellcheck="false"
+          />
 
-    <script src="Pokemon_index.js"></script>
+          <button id="search" onclick="emptyChecker()">Search</button>
+        </div>
+
+        <div class="display">
+          <div id="display-row">
+            <button class="cycle-buttons" onclick="previous()"><</button>
+            <div id="displayImage"></div>
+            <button class="cycle-buttons" onclick="next()">></button>
+          </div>
+
+          <h2 id="displayName"></h2>
+          <div id="typeBadges"></div>
+          <p id="dataDisplay"></p>
+        </div>
+      </div>
+
+      <script src="Pokemon_index.js"></script>
+    </main>
+
+    <footer class="footer">
+      <img src="signature.svg" alt="Swan signature logo" />
+      <p class="created-by">Created By Songyang</p>
+    </footer>
   </body>
 </html>
