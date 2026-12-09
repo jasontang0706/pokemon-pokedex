@@ -50,6 +50,7 @@ function search() {
   emptyChecker();
   clearSuggestions();
   inputBox.style.borderRadius = "5px";
+  suggestionBox.style.backgroundColor = "transparent";
 }
 
 function clearSuggestions() {
@@ -185,6 +186,7 @@ userPokemon.addEventListener("input", (event) => {
   console.log(match);
   suggestionBox.innerHTML = "";
   inputBox.style.borderRadius = "5px 5px 0 0";
+  suggestionBox.style.backgroundColor = "white";
   for (item of match) {
     let suggestion = document.createElement("li");
     suggestion.textContent = capitalize(item);
