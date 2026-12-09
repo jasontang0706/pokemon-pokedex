@@ -62,10 +62,23 @@ h1 {
   right: 0;
   max-height: 12.5rem;
   overflow-y: auto;
-
   list-style: none;
   padding: 0;
   margin: 0;
+
+  border-radius: 0px 0px 10px 10px;
+  background-color: white;
+}
+
+#suggestions::-webkit-scrollbar {
+  display: none;
+}
+
+li {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  font-family: "Space Grotesk", sans-serif;
 }
 
 p {
