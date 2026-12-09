@@ -58,6 +58,8 @@ h1 {
   position: absolute;
   z-index: 10;
   top: 100%;
+  left: 0;
+  right: 0;
   max-height: 12.5rem;
   overflow-y: auto;
 

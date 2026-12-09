@@ -41,9 +41,18 @@ const userPokemon = document.getElementById("userInput");
 
 userPokemon.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
-    emptyChecker();
+    searchButton();
   }
 });
+
+function searchButton() {
+  emptyChecker();
+  clearSuggestions();
+}
+
+function clearSuggestions() {
+  suggestionBox.innerHTML = "";
+}
 
 function emptyChecker() {
   if (userPokemon.value.trim() != "") {
