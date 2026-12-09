@@ -170,11 +170,12 @@ userPokemon.addEventListener("input", (event) => {
   let current = userPokemon.value.trim().toLowerCase();
   let match = searchBox.filter((searchBox) => searchBox.startsWith(current));
   match = match.slice(0, 8);
+
   console.log(match);
   suggestionBox.innerHTML = "";
   for (item of match) {
     let suggestion = document.createElement("li");
-    suggestion.textContent = item;
+    suggestion.textContent = capitalize(item);
     suggestionBox.appendChild(suggestion);
   }
 });
