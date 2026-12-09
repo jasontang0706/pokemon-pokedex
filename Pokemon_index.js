@@ -4,6 +4,7 @@ const nameBox = document.querySelector("#displayName");
 const imageBox = document.querySelector("#displayImage");
 const typeBox = document.getElementById("typeBadges");
 const card = document.querySelector(".display");
+let searchBox = [];
 
 let currentId = null;
 const MAX_ID = 1025;
@@ -148,3 +149,24 @@ async function getPokemon() {
     dataBox.innerHTML = `Error, ${userPokemon} does not exist`;
   }
 }
+
+async function getPokemonNames() {
+  let url = `https://pokeapi.co/api/v2/pokemon?limit=2000`;
+
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+
+    searchBox = data.results.map((f) => f.name);
+  } catch {
+    dataBox.innerHTML = `An error has occured! The API might be down :C`;
+  }
+}
+
+getPokemonNames();
+
+userPokemon.addEventListener("input", (event) => {
+  let current = userPokemon.value.trim().toLowerCase();
+  const match = searchBox.filter((searchBox) => searchBox.startsWith(current));
+  console.log(match);
+});
