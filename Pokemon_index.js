@@ -1,5 +1,6 @@
 const baseURL = "https://pokeapi.co/api/v2";
 const dataBox = document.getElementById("dataDisplay");
+const inputBox = document.getElementById("userInput");
 const nameBox = document.querySelector("#displayName");
 const imageBox = document.querySelector("#displayImage");
 const typeBox = document.getElementById("typeBadges");
@@ -41,13 +42,14 @@ const userPokemon = document.getElementById("userInput");
 
 userPokemon.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
-    searchButton();
+    search();
   }
 });
 
-function searchButton() {
+function search() {
   emptyChecker();
   clearSuggestions();
+  inputBox.style.borderRadius = "5px";
 }
 
 function clearSuggestions() {
@@ -182,6 +184,7 @@ userPokemon.addEventListener("input", (event) => {
 
   console.log(match);
   suggestionBox.innerHTML = "";
+  inputBox.style.borderRadius = "5px 5px 0 0";
   for (item of match) {
     let suggestion = document.createElement("li");
     suggestion.textContent = capitalize(item);

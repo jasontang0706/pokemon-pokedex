@@ -67,7 +67,6 @@ h1 {
   margin: 0;
 
   border-radius: 0px 0px 10px 10px;
-  background-color: white;
 }
 
 #suggestions::-webkit-scrollbar {
@@ -79,6 +78,11 @@ li {
   justify-content: center;
   padding: 10px;
   font-family: "Space Grotesk", sans-serif;
+  background-color: white;
+}
+
+li:hover {
+  background-color: rgb(244, 244, 244);
 }
 
 p {
