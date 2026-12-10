@@ -180,11 +180,19 @@ getPokemonNames();
 
 userPokemon.addEventListener("input", (event) => {
   let current = userPokemon.value.trim().toLowerCase();
+
+  suggestionBox.innerHTML = "";
+  if (current === "") return;
+
   let match = searchBox.filter((searchBox) => searchBox.startsWith(current));
   match = match.slice(0, 8);
 
-  console.log(match);
-  suggestionBox.innerHTML = "";
+  if (match.length === 0) {
+    let suggestion = document.createElement("li");
+    suggestion.textContent = "Hmm... Nothing there";
+    suggestionBox.appendChild(suggestion);
+  }
+
   inputBox.style.borderRadius = "5px 5px 0 0";
   suggestionBox.style.backgroundColor = "white";
 
